@@ -1,0 +1,35 @@
+<article class="tarjeta" [class]="'rareza-' + objeto().rareza.toLowerCase()">
+  <div class="tarjeta__icono" aria-hidden="true">{{ iniciales() }}</div>
+  <div class="tarjeta__cuerpo">
+    <h3>{{ objeto().nombre }}</h3>
+    <p class="tarjeta__rareza">{{ objeto().rareza }} {{ objeto().categoria.toUpperCase() }}</p>
+    @if (objeto().stats.length) {
+      <ul class="tarjeta__stats">
+        @for (s of objeto().stats.slice(0, 4); track s.nombre) {
+          <li>
+            {{ s.nombre }}: <b>+{{ s.valor }}</b>
+          </li>
+        }
+      </ul>
+    }
+    <p class="tarjeta__pie">
+      @if (objeto().precioNpc !== null) {
+        Venta NPC: <b class="monedas">{{ objeto().precioNpc | number }}</b> monedas
+      } @else {
+        No se vende a NPCs
+      }
+    </p>
+  </div>
+  <button
+    type="button"
+    class="tarjeta__fav"
+    [class.activo]="esFavorito()"
+    [attr.aria-pressed]="esFavorito()"
+    [attr.aria-label]="
+      (esFavorito() ? 'Quitar de favoritos: ' : 'Añadir a favoritos: ') + objeto().nombre
+    "
+    (click)="favorito.emit(objeto().id)"
+  >
+    {{ esFavorito() ? '★' : '☆' }}
+  </button>
+</article>

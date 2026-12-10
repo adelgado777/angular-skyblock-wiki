@@ -1,0 +1,31 @@
+<section class="intro">
+  <h2>Mis apuntes</h2>
+  <p>Guarda tus guías, builds y trucos. Se quedan en tu navegador aunque recargues.</p>
+</section>
+
+@if (servicio.errorGuardado()) {
+  <p class="estado estado--error" role="alert">
+    Tu navegador no permite guardar: los apuntes se perderán al recargar.
+  </p>
+}
+
+<div class="dos-columnas">
+  <app-formulario-apunte (crear)="servicio.anadir($event)" />
+  <section>
+    @for (a of servicio.apuntes(); track a.id) {
+      <article class="panel apunte">
+        <header>
+          <span class="insignia">{{ a.tipo }}</span>
+          <small>{{ a.fecha | date: 'dd/MM/yyyy HH:mm' }}</small>
+        </header>
+        <h3>{{ a.titulo }}</h3>
+        <p>{{ a.texto }}</p>
+        <button type="button" class="boton boton--peligro" (click)="servicio.borrar(a.id)">
+          Borrar
+        </button>
+      </article>
+    } @empty {
+      <p class="vacio">Todavía no tienes apuntes. ¡Escribe el primero!</p>
+    }
+  </section>
+</div>

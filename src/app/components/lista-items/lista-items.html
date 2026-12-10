@@ -1,0 +1,13 @@
+@if (objetos().length) {
+  <section class="rejilla">
+    @for (o of objetos(); track o.id) {
+      <app-tarjeta-item
+        [objeto]="o"
+        [esFavorito]="favoritos().includes(o.id)"
+        (favorito)="alternarFavorito.emit($event)"
+      />
+    }
+  </section>
+} @else {
+  <p class="vacio">No hay objetos con ese filtro. Prueba con otra búsqueda.</p>
+}

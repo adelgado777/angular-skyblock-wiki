@@ -1,0 +1,35 @@
+<section class="intro">
+  <h2>Objetos de SkyBlock</h2>
+  <p>
+    Catálogo en directo desde la API oficial de Hypixel. Marca con ★ los que quieras tener a mano.
+  </p>
+</section>
+
+@if (api.estadoObjetos() === 'ok') {
+  <app-buscador
+    [(texto)]="texto"
+    [(rareza)]="rareza"
+    [(categoria)]="categoria"
+    [(soloFavoritos)]="soloFavoritos"
+    [categorias]="categorias()"
+  />
+  <p class="resultado">
+    {{ filtrados().length | number }} de {{ api.objetos().length | number }} objetos
+  </p>
+  <app-lista-items
+    [objetos]="visibles()"
+    [favoritos]="favoritos.ids()"
+    (alternarFavorito)="favoritos.alternar($event)"
+  />
+  @if (visibles().length < filtrados().length) {
+    <div class="mas">
+      <button type="button" class="boton" (click)="mostrarMas()">Mostrar más</button>
+    </div>
+  }
+} @else {
+  <app-estado-carga
+    [estado]="api.estadoObjetos()"
+    [error]="api.errorObjetos()"
+    (reintentar)="api.cargarObjetos(true)"
+  />
+}

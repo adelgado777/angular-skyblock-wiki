@@ -1,0 +1,155 @@
+:root {
+  --fondo: #10131a;
+  --panel: #1a1f2b;
+  --panel-2: #242b3b;
+  --borde: #313a4f;
+  --texto: #e8ecf3;
+  --suave: #96a0b5;
+  --verde: #55ff55;
+  --oro: #ffaa00;
+  --hierba: #5fae36;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--texto);
+  background:
+    linear-gradient(180deg, rgb(85 170 255 / .12), transparent 400px),
+    var(--fondo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+app-root { min-height: 100vh; display: flex; flex-direction: column; }
+h1, h2, h3 { margin: 0; }
+h1, h2 { font-family: 'Press Start 2P', monospace; font-weight: 400; line-height: 1.4; }
+
+/* Colores de rareza (los mismos que usa el juego) */
+.rareza-common { --rareza: #ffffff; }
+.rareza-uncommon { --rareza: #55ff55; }
+.rareza-rare { --rareza: #5555ff; }
+.rareza-epic { --rareza: #aa00aa; }
+.rareza-legendary { --rareza: #ffaa00; }
+.rareza-mythic { --rareza: #ff55ff; }
+.rareza-divine { --rareza: #55ffff; }
+.rareza-special, .rareza-very_special { --rareza: #ff5555; }
+.rareza-admin, .rareza-unobtainable { --rareza: #aa0000; }
+
+/* Cabecera */
+.cabecera {
+  display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+  padding: .9rem clamp(1rem, 4vw, 3rem);
+  background: rgb(16 19 26 / .9); backdrop-filter: blur(6px);
+  border-bottom: 4px solid var(--hierba); position: sticky; top: 0; z-index: 10;
+}
+.cabecera__marca { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: inherit; }
+.cabecera h1 { font-size: 1.1rem; color: var(--verde); text-shadow: 3px 3px 0 #1a4d1a; }
+.cabecera p { margin: .3rem 0 0; color: var(--suave); font-size: .8rem; }
+.bloque {
+  width: 38px; height: 38px; image-rendering: pixelated;
+  background: linear-gradient(180deg, var(--hierba) 0 30%, #7a5230 30% 100%);
+  box-shadow: inset -4px -4px 0 rgb(0 0 0 / .3), inset 4px 4px 0 rgb(255 255 255 / .15);
+}
+.cabecera__nav { display: flex; gap: .3rem; margin-left: auto; flex-wrap: wrap; }
+.cabecera__nav a {
+  color: var(--texto); text-decoration: none; font-weight: 600; padding: .5rem .9rem; border-radius: 4px;
+  border: 2px solid transparent;
+}
+.cabecera__nav a:hover { border-color: var(--borde); }
+.cabecera__nav a.activo { background: var(--hierba); color: #0d1a07; box-shadow: inset 0 -3px 0 rgb(0 0 0 / .25); }
+.cabecera__favs { font-weight: 700; color: var(--oro); background: var(--panel-2); padding: .4rem .8rem; border-radius: 4px; }
+
+/* Layout */
+.contenedor { width: min(1240px, 100%); margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem); flex: 1; }
+.intro { margin-bottom: 1.5rem; }
+.intro h2 { font-size: clamp(1rem, 2.6vw, 1.5rem); color: var(--oro); text-shadow: 3px 3px 0 #4d3300; }
+.intro p { color: var(--suave); margin: .7rem 0 0; }
+.resultado { color: var(--suave); margin: 0 0 1rem; }
+.vacio { text-align: center; color: var(--suave); padding: 3rem 1rem; border: 2px dashed var(--borde); border-radius: 6px; }
+.mas { text-align: center; margin-top: 1.5rem; }
+.panel { background: var(--panel); border: 2px solid var(--borde); border-radius: 6px; }
+.insignia { background: var(--panel-2); border: 1px solid var(--borde); padding: .15rem .55rem; border-radius: 3px; font-size: .8rem; font-weight: 700; }
+.dos-columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem; align-items: start; }
+.dos-columnas > section { display: grid; gap: .8rem; }
+
+/* Buscador */
+.buscador { display: grid; grid-template-columns: 1fr auto auto auto; gap: .7rem; align-items: center; margin-bottom: .8rem; }
+.buscador input[type="search"], .buscador select, .formulario input, .formulario select, .formulario textarea {
+  font: inherit; color: var(--texto); background: var(--panel); border: 2px solid var(--borde);
+  border-radius: 4px; padding: .65rem .8rem;
+}
+.buscador input:focus, .buscador select:focus, .formulario :is(input, select, textarea):focus { outline: none; border-color: var(--verde); }
+.buscador__check { display: flex; gap: .4rem; align-items: center; color: var(--suave); cursor: pointer; white-space: nowrap; }
+.buscador__check input { accent-color: var(--hierba); width: 18px; height: 18px; }
+
+/* Tarjetas: estilo tooltip del juego */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
+.tarjeta {
+  position: relative; display: flex; gap: .8rem; padding: .9rem;
+  background: #100010; border: 2px solid #2d0a62; border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #1a0533; transition: transform .12s, border-color .12s;
+}
+.tarjeta:hover { transform: translateY(-2px); border-color: var(--rareza); }
+.tarjeta__icono {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  font-family: 'Press Start 2P', monospace; font-size: .7rem; color: #10131a;
+  background: var(--rareza); box-shadow: inset -4px -4px 0 rgb(0 0 0 / .3);
+}
+.tarjeta__cuerpo { min-width: 0; flex: 1; }
+.tarjeta h3 { font-size: 1rem; color: var(--rareza); padding-right: 1.6rem; overflow-wrap: anywhere; }
+.tarjeta__rareza { margin: .25rem 0 .5rem; font-weight: 700; font-size: .72rem; color: var(--rareza); letter-spacing: .04em; }
+.tarjeta__stats { list-style: none; margin: 0 0 .5rem; padding: 0; font-size: .85rem; color: #aaaaaa; }
+.tarjeta__stats b { color: var(--verde); }
+.tarjeta__pie { margin: 0; font-size: .8rem; color: #aaaaaa; }
+.monedas { color: var(--oro); }
+.tarjeta__fav {
+  position: absolute; top: .4rem; right: .45rem; background: none; border: none; cursor: pointer;
+  font-size: 1.4rem; color: #555; line-height: 1;
+}
+.tarjeta__fav:hover { color: var(--oro); }
+.tarjeta__fav.activo { color: var(--oro); }
+
+/* Habilidades */
+.habilidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.habilidad { padding: 1.1rem; }
+.habilidad header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.habilidad h3 { color: var(--verde); }
+.habilidad p { color: var(--suave); }
+.habilidad__xp b { color: var(--oro); }
+.habilidad summary { cursor: pointer; font-weight: 600; }
+.habilidad ul { color: var(--suave); padding-left: 1.2rem; font-size: .9rem; }
+
+/* Formulario y apuntes */
+.formulario { padding: 1.4rem; display: grid; gap: 1rem; border-top: 4px solid var(--hierba); }
+.formulario h2 { font-size: .9rem; color: var(--verde); }
+.formulario label { display: grid; gap: .35rem; font-weight: 600; }
+.formulario small { color: var(--suave); font-weight: 400; }
+.error { color: #ff5555; font-size: .85rem; }
+.apunte { padding: 1rem; }
+.apunte header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.apunte header small { color: var(--suave); }
+.apunte p { color: var(--suave); white-space: pre-wrap; }
+
+.boton {
+  font: inherit; font-weight: 700; cursor: pointer; color: #0d1a07; background: var(--hierba);
+  border: none; border-radius: 4px; padding: .65rem 1.2rem; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .25);
+}
+.boton:hover { filter: brightness(1.1); }
+.boton:active { box-shadow: inset 0 2px 0 rgb(0 0 0 / .25); }
+.boton--peligro { background: #c0392b; color: white; padding: .4rem .8rem; font-size: .85rem; }
+
+/* Estados */
+.estado { text-align: center; padding: 3.5rem 1rem; color: var(--suave); }
+.estado--error { background: #2a1416; border: 2px solid #ff5555; border-radius: 6px; color: var(--texto); padding: 1.5rem; }
+.estado__detalle { color: var(--suave); font-size: .9rem; }
+.cargador { display: inline-flex; gap: .5rem; }
+.cargador span { width: 16px; height: 16px; background: var(--hierba); animation: salto .9s infinite; }
+.cargador span:nth-child(2) { animation-delay: .15s; }
+.cargador span:nth-child(3) { animation-delay: .3s; }
+@keyframes salto { 50% { transform: translateY(-12px); } }
+
+.pie { text-align: center; color: var(--suave); padding: 1.5rem; font-size: .85rem; border-top: 1px solid var(--borde); }
+
+@media (max-width: 760px) {
+  .cabecera__nav { margin-left: 0; order: 3; width: 100%; }
+  .cabecera__favs { margin-left: auto; }
+  .buscador { grid-template-columns: 1fr 1fr; }
+  .buscador input[type="search"] { grid-column: 1 / -1; }
+  .dos-columnas { grid-template-columns: 1fr; }
+}

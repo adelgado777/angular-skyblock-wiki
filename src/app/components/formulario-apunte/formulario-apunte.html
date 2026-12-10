@@ -1,0 +1,26 @@
+<form class="panel formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+  <h2>Nuevo apunte</h2>
+  <label>
+    Título
+    <input type="text" formControlName="titulo" placeholder="Ej.: Ruta de Dungeons para novatos" />
+    @if (mostrarError('titulo')) {
+      <span class="error">El título es obligatorio y debe tener al menos 3 letras.</span>
+    }
+  </label>
+  <label>
+    Tipo
+    <select formControlName="tipo">
+      @for (t of tipos; track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Contenido <small>({{ form.controls.texto.value.length }}/300)</small>
+    <textarea formControlName="texto" rows="4" placeholder="Escribe tu truco o guía…"></textarea>
+    @if (mostrarError('texto')) {
+      <span class="error">Escribe algo (máximo 300 caracteres).</span>
+    }
+  </label>
+  <button type="submit" class="boton">Guardar apunte</button>
+</form>

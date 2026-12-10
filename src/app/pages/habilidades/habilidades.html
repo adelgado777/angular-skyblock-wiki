@@ -1,0 +1,37 @@
+<section class="intro">
+  <h2>Habilidades</h2>
+  <p>Nivel máximo y experiencia total necesaria para cada habilidad.</p>
+</section>
+
+@if (api.estadoHabilidades() === 'ok') {
+  <section class="habilidades">
+    @for (h of api.habilidades(); track h.id) {
+      <article class="panel habilidad">
+        <header>
+          <h3>{{ h.nombre }}</h3>
+          <span class="insignia">Nv. {{ h.nivelMaximo }}</span>
+        </header>
+        <p>{{ h.descripcion }}</p>
+        <p class="habilidad__xp">
+          XP total: <b>{{ h.xpTotal | number }}</b>
+        </p>
+        @if (h.recompensas.length) {
+          <details>
+            <summary>Recompensas del nivel 1</summary>
+            <ul>
+              @for (r of h.recompensas; track $index) {
+                <li>{{ r }}</li>
+              }
+            </ul>
+          </details>
+        }
+      </article>
+    }
+  </section>
+} @else {
+  <app-estado-carga
+    [estado]="api.estadoHabilidades()"
+    [error]="api.errorHabilidades()"
+    (reintentar)="api.cargarHabilidades(true)"
+  />
+}

@@ -1,0 +1,17 @@
+<header class="cabecera">
+  <a routerLink="/" class="cabecera__marca">
+    <span class="bloque" aria-hidden="true"></span>
+    <div>
+      <h1>SkyWiki</h1>
+      <p>Wiki de Hypixel SkyBlock</p>
+    </div>
+  </a>
+  <nav class="cabecera__nav">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }"
+      >Objetos</a
+    >
+    <a routerLink="/habilidades" routerLinkActive="activo">Habilidades</a>
+    <a routerLink="/apuntes" routerLinkActive="activo">Mis apuntes</a>
+  </nav>
+  <span class="cabecera__favs" title="Objetos favoritos">★ {{ numFavoritos() }}</span>
+</header>

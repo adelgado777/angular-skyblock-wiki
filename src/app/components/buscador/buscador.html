@@ -1,0 +1,29 @@
+<div class="buscador">
+  <input
+    type="search"
+    placeholder="Busca un objeto: Hyperion, Aspect of the End…"
+    aria-label="Buscar objeto"
+    [ngModel]="texto()"
+    (ngModelChange)="texto.set($event)"
+  />
+  <select aria-label="Rareza" [ngModel]="rareza()" (ngModelChange)="rareza.set($event)">
+    <option value="">Todas las rarezas</option>
+    @for (r of rarezas; track r) {
+      <option [value]="r">{{ r }}</option>
+    }
+  </select>
+  <select aria-label="Categoría" [ngModel]="categoria()" (ngModelChange)="categoria.set($event)">
+    <option value="">Todas las categorías</option>
+    @for (c of categorias(); track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+  <label class="buscador__check">
+    <input
+      type="checkbox"
+      [ngModel]="soloFavoritos()"
+      (ngModelChange)="soloFavoritos.set($event)"
+    />
+    Solo favoritos
+  </label>
+</div>
